@@ -1,0 +1,4 @@
+
+echo $sample
+PATH=$PATH:/sibcb1/wuweilab1/liangyu/Software/minimap2-2.17_x64-linux
+minimap2 -c -x map-ont -Y --secondary=no -t 20 /sibcb1/wuweilab1/wuwei2022/Wuwei/WangLuLab/Nanopore/Drosophila_TE_full_with_HMS_GFPreporter.mmi ../${sample}.pass.fq.gz > ${sample}.TE.paf

@@ -1,0 +1,13 @@
+
+source /sibcb/program/install/python-3.9/profile
+python3 getTE.eccDNAv2.py -p ${sample}.TE.paf > ${sample}.TE.eccDNA.candidates.txt
+
+python3 filterEcDNA_v3.py -i ${sample}.TE.eccDNA.candidates.txt -t Drosophila_TE_full_with_HMS_GFPreporter.chromsize.txt \
+-l D_mel_transposon_sequence_set.embl.v9.2.LTR.bed| awk '$12=="True"|| $1=="Read"' |awk '$8=="True"' > ${sample}.TE.eccDNA.candidates.PASS.txt
+
+awk 'BEGIN{OFS="\t"}
+     $15 != "reporter" && $17 == "HMS-Beagle-rpl14-GFPreporter" {
+            gsub(/HMS-Beagle-rpl14-GFPreporter/, "HMS-Beagle")
+          }
+            1' "${sample}.TE.eccDNA.candidates.PASS.txt" > tmp.txt && \
+  mv tmp.txt "${sample}.TE.eccDNA.candidates.PASS.txt"
